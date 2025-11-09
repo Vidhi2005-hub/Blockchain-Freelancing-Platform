@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Blockchain UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🔗 Basic Blockchain Network</h1>
+
+  <section class="block-section">
+    <h2>🧱 Mine a New Block</h2>
+    <button id="mineBtn">Mine Block</button>
+  </section>
+
+  <section class="transaction-section">
+    <h2>💸 Create Transaction</h2>
+    <input type="text" id="sender" placeholder="Sender">
+    <input type="text" id="receiver" placeholder="Receiver">
+    <input type="number" id="amount" placeholder="Amount">
+    <button id="transactionBtn">Add Transaction</button>
+  </section>
+
+  <section class="chain-section">
+    <h2>🔍 Blockchain Explorer</h2>
+    <button id="viewChainBtn">View Blockchain</button>
+    <pre id="output"></pre>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
