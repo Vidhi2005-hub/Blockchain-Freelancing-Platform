@@ -1,33 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Basic Blockchain UI</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Blockchain</title>
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
-  <h1>🔗 Basic Blockchain Network</h1>
+  <main class="container">
+    <h1>Blockchain Freelancing Platform</h1>
 
-  <section class="block-section">
-    <h2>🧱 Mine a New Block</h2>
-    <button id="mineBtn">Mine Block</button>
-  </section>
+    <div id="statusBanner" class="message" role="status" aria-live="polite" hidden></div>
 
-  <section class="transaction-section">
-    <h2>💸 Create Transaction</h2>
-    <input type="text" id="sender" placeholder="Sender">
-    <input type="text" id="receiver" placeholder="Receiver">
-    <input type="number" id="amount" placeholder="Amount">
-    <button id="transactionBtn">Add Transaction</button>
-  </section>
+    <section aria-labelledby="mineHeading">
+      <h2 id="mineHeading">Mine a New Block</h2>
+      <p class="section-note">Seal pending contracts and updates into the next block on the chain.</p>
+      <button id="mineBlockBtn" type="button">Mine Block</button>
+    </section>
 
-  <section class="chain-section">
-    <h2>🔍 Blockchain Explorer</h2>
-    <button id="viewChainBtn">View Blockchain</button>
-    <pre id="output"></pre>
-  </section>
+    <section aria-labelledby="createHeading">
+      <h2 id="createHeading">Create Freelance Contract</h2>
+      <form id="createContractForm" aria-labelledby="createHeading">
+        <div class="field">
+          <label for="client">Client Name <span aria-hidden="true">*</span></label>
+          <input id="client" name="client" type="text" required autocomplete="name" enterkeyhint="next" />
+        </div>
+        <div class="field">
+          <label for="freelancer">Freelancer Name <span aria-hidden="true">*</span></label>
+          <input id="freelancer" name="freelancer" type="text" required autocomplete="name" enterkeyhint="next" />
+        </div>
+        <div class="field">
+          <label for="jobTitle">Job Title <span aria-hidden="true">*</span></label>
+          <input id="jobTitle" name="job_title" type="text" required enterkeyhint="next" />
+        </div>
+        <div class="field">
+          <label for="description">Description <span aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" rows="3" required enterkeyhint="next"></textarea>
+        </div>
+        <div class="field">
+          <label for="amount">Amount <span aria-hidden="true">*</span></label>
+          <input id="amount" name="amount" type="text" inputmode="decimal" required pattern="\d+(\.\d{1,2})?" aria-describedby="amountHelp" enterkeyhint="done" />
+          <span id="amountHelp" class="hint">Enter a numeric payment amount (e.g., 500 or 250.50).</span>
+        </div>
+        <button id="createContractBtn" type="submit">Create Contract</button>
+      </form>
+    </section>
 
-  <script src="script.js"></script>
+    <section aria-labelledby="updateHeading">
+      <h2 id="updateHeading">Update Contract Status &amp; Rating</h2>
+      <form id="updateContractForm" aria-labelledby="updateHeading">
+        <div class="field">
+          <label for="updateClient">Client Name <span aria-hidden="true">*</span></label>
+          <input id="updateClient" name="client" type="text" required autocomplete="name" enterkeyhint="next" />
+        </div>
+        <div class="field">
+          <label for="updateFreelancer">Freelancer Name <span aria-hidden="true">*</span></label>
+          <input id="updateFreelancer" name="freelancer" type="text" required autocomplete="name" enterkeyhint="next" />
+        </div>
+        <div class="field">
+          <label for="updateJobTitle">Job Title</label>
+          <input id="updateJobTitle" name="job_title" type="text" enterkeyhint="next" />
+        </div>
+        <div class="field">
+          <label for="updateStatus">Status <span aria-hidden="true">*</span></label>
+          <select id="updateStatus" name="status" required>
+            <option value="">Select status...</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="disputed">Disputed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="updateRating">Rating (1–5)</label>
+          <input id="updateRating" name="rating" type="text" inputmode="numeric" pattern="[1-5]" aria-describedby="ratingHelp" enterkeyhint="done" />
+          <span id="ratingHelp" class="hint">Optional whole number from 1 to 5.</span>
+        </div>
+        <button id="updateContractBtn" type="submit">Update Contract</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="explorerHeading">
+      <h2 id="explorerHeading">Blockchain Explorer</h2>
+      <div class="button-row">
+        <button id="viewChainBtn" type="button">View Blockchain</button>
+        <button id="checkValidBtn" type="button">Verify Chain Validity</button>
+      </div>
+      <div id="explorerStatus" class="message" role="status" aria-live="polite" hidden></div>
+      <div id="chainSummary" class="chain-info" hidden></div>
+      <pre id="blockchainOutput"></pre>
+    </section>
+
+    <section aria-labelledby="networkHeading">
+      <h2 id="networkHeading">Node Network &amp; Consensus</h2>
+      <form id="connectNodeForm" aria-labelledby="networkHeading">
+        <div class="field">
+          <label for="nodeAddresses">Peer Node URLs <span aria-hidden="true">*</span></label>
+          <input id="nodeAddresses" name="nodes" type="text" required autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="nodeHelp" enterkeyhint="done" />
+          <span id="nodeHelp" class="hint">Comma-separated addresses (e.g., http://127.0.0.1:5001, http://127.0.0.1:5002).</span>
+        </div>
+        <div class="button-row">
+          <button id="connectNodeBtn" type="submit">Connect Nodes</button>
+          <button id="replaceChainBtn" type="button">Sync Longest Chain</button>
+        </div>
+        <div id="networkStatus" class="message" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js?v=3"></script>
 </body>
 </html>
